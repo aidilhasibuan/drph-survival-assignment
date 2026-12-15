@@ -22,17 +22,17 @@ The group reviewed the assignment and confirmed it was ready for submission. The
 | Rubric criterion | Score | Justification |
 |---|---:|---|
 | Objectives | 5/5 | The report states an answerable question and defines the event, time origin and censoring. |
-| Analysis | 14/15 | Includes KM, log-rank, an adjusted Cox model, diagnostics and an influence check. |
-| Results | 14/15 | Includes risk counts, median CIs, adjusted HRs and PH tests. The example has a single simulated cohort. |
-| Interpretation | 14/15 | Distinguishes the hazard from the probability of readmission and discusses censoring, confounding and data quality. |
+| Analysis | 14/15 | Includes Kaplan–Meier, log-rank and adjusted Cox analyses, with functional form, proportional hazards and influence checks. Possible time variation for prior admission was identified but was not explored in a separate sensitivity analysis. |
+| Results | 14/15 | Includes risk counts, median survival with confidence intervals, adjusted hazard ratios and proportional hazards tests. The median survival table repeats group labels in the row names and Group column. |
+| Interpretation | 14/15 | Distinguishes the hazard from readmission probability and discusses censoring, confounding and data quality. The implications could specify which outcomes and follow-up measures a real programme evaluation should collect. |
 | Summary | 5/5 | The concluding paragraph reflects the model results and the scope of the simulation. |
 | Writing and word limit | 5/5 | The five sections are present and the main-text word count is stated. |
 | AI environment and context | 5/5 | Documents tools, files, inputs and synthetic data protection. |
-| Prompts | 3/5 | Preserves the actual user instructions. There was limited user prompt iteration. |
-| Workflow architecture | 9/10 | The diagram traces simulation, modelling, verification and rendering. The group confirmed completion of its review. |
-| Evaluation | 13/15 | Recalculates multiple estimates with independent code. The group completed its review of the report. |
-| Reproducibility | 4/5 | The README lists all four group members and matric numbers. The code, data dictionary, synthetic data and rendered output were verified from a clean copy. The project is ready for publication. |
-| **Total** | **91/100** | **Group self-assessment** |
+| Prompts | 3/5 | Documents five actual turns and how they shaped dataset choice, review and revision. The prompts provide limited step-by-step direction on statistical modelling. |
+| Workflow architecture | 9/10 | The diagram traces simulation, modelling, verification, rendering and group review. The appendix could explain more explicitly why each tool was chosen. |
+| Evaluation | 13/15 | Independently verifies selected Kaplan–Meier, log-rank and Cox results and documents issues and corrections. Median survival confidence intervals were not independently recalculated. |
+| Reproducibility | 5/5 | The public GitHub repository contains the README with all names and matric numbers, source code, data dictionary, synthetic data and rendered report. Regeneration, verification and rendering passed from a clean copy. |
+| **Total** | **92/100** | **Group self-assessment** |
 
 ## Reflection
 
