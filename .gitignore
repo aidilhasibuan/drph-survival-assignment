@@ -1,0 +1,7 @@
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/
+*_cache/
+.env
+data/private/

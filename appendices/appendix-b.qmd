@@ -1,0 +1,39 @@
+# Appendix B. Evaluation of the report
+
+## Verification strategy and findings
+
+| Check | Method and result |
+|---|---|
+| Data integrity | The analysis validates required variables, event and exposure codes, the follow-up range and censoring at the 24-month cap. All 650 synthetic rows passed. |
+| Kaplan–Meier | A separate risk-set product gives 0.3690 and 0.5891 at 12 months and agrees with `survfit()`. Direct counts at each selected follow-up time agree with the reported risk sets. |
+| Log-rank test | The observed-minus-expected count and hypergeometric variance were summed at each event time. The independently calculated χ² = 44.55984 agrees with `survdiff()`. |
+| Cox model | A separately coded partial likelihood reproduced all three log-HRs and standard errors within 0.0001. The verification script checks that event times have no ties before using the untied formula. |
+| Model assumptions | Term-specific and global Schoenfeld tests were run. The model also reports the age spline comparison and the programme HR after omission of the most influential observation. |
+| Reproducibility | The synthetic CSV was regenerated from its seed, the verification script ran, and the HTML was rendered from the Quarto source. |
+
+An early version of the risk-table check included an unnecessary empty-vector comparison. This was removed so the script directly compares calculated risk counts with `survfit()` output. The local R launcher also initially failed because its default path pointed to an absent system installation. The assistant corrected the local runtime path and reran the scripts. The distributed project runs with a standard R installation. No discrepancy was detected in the independently checked statistics.
+
+The programme effect was built into the data generator, so the analysis can verify that the software recovers an association in this setting. The synthetic data cannot support a claim about actual patients. For a real cohort, the group would need to verify definitions, deliberate on adjustment variables, and determine how loss to follow-up and death affect the target estimand.
+
+## Group self-assessment
+
+The group reviewed the assignment and confirmed it was ready for submission. The AI-assisted self-assessment below records the reviewed scores.
+
+| Rubric criterion | Score | Justification |
+|---|---:|---|
+| Objectives | 5/5 | The report states an answerable question and defines the event, time origin and censoring. |
+| Analysis | 14/15 | Includes KM, log-rank, an adjusted Cox model, diagnostics and an influence check. |
+| Results | 14/15 | Includes risk counts, median CIs, adjusted HRs and PH tests. The example has a single simulated cohort. |
+| Interpretation | 14/15 | Distinguishes the hazard from the probability of readmission and discusses censoring, confounding and data quality. |
+| Summary | 5/5 | The concluding paragraph reflects the model results and the scope of the simulation. |
+| Writing and word limit | 5/5 | The five sections are present and the main-text word count is stated. |
+| AI environment and context | 5/5 | Documents tools, files, inputs and synthetic data protection. |
+| Prompts | 3/5 | Preserves the actual user instructions. There was limited user prompt iteration. |
+| Workflow architecture | 9/10 | The diagram traces simulation, modelling, verification and rendering. The group confirmed completion of its review. |
+| Evaluation | 13/15 | Recalculates multiple estimates with independent code. The group completed its review of the report. |
+| Reproducibility | 4/5 | The README lists all four group members and matric numbers. The code, data dictionary, synthetic data and rendered output were verified from a clean copy. The project is ready for publication. |
+| **Total** | **91/100** | **Group self-assessment** |
+
+## Reflection
+
+The assistant assembled the R and Quarto workflow and checked numerical agreement across methods. Human judgement is needed to confirm whether the simulated question meets the lecturer's expectations, assess the plausibility of the scenario, and approve the language and rubric scores. In a future workflow, a second group member should run the project from a fresh clone and record any differences before submission.

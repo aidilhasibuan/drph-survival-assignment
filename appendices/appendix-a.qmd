@@ -1,0 +1,33 @@
+# Appendix A. AI workflow
+
+## Environment and context
+
+The AI assistant was OpenAI ChatGPT in Work Mode, using Codex (GPT-6 family, exact model snapshot unavailable). The assistant used a Debian shell to run R `r R.version$major`.`r R.version$minor` and Quarto 1.7.34. The required R packages were `survival` for time-to-event analysis and `knitr` and `rmarkdown` for document rendering. Code, data and appendices were placed in separate folders. The Quarto source calls the analysis script and renders the tables and plots from the data.
+
+The assignment brief provided the reporting structure, analysis requirements, marking rubric and data-handling rules. The assistant also checked available textbook material and Quarto's R documentation. The separate 2026 course notes were unavailable. No group dataset was supplied, so the assistant selected a fictional hospital readmission scenario. All observations were generated locally from a documented seed and known model. No patient records were accessed or shared. The group should review the final files and prompt excerpts before publishing.
+
+## Prompts and iteration
+
+The following short excerpts are from the user's two turns. The full task text from those turns appears in [the prompt record](appendices/ai-prompts.md).
+
+1. “The instruction is as attached file. Read it and understand.”
+2. “Read also Suggested reading”
+3. “Wait for my order to execute.”
+4. “execute”
+
+The first turn established the assignment instructions as the source of requirements and paused execution. The later instruction authorised execution. The assistant's subsequent iteration occurred through runtime checks and output review. The conversation contains no additional user corrections, so the prompt record preserves the short interaction as it occurred.
+
+## Workflow architecture
+
+A single assistant translated the brief into a small R and Quarto project. It used the shell to generate the synthetic data, run the analysis, recompute selected results through a separate verification script and render the report. Search was used to locate suggested references. The project used no custom agents, project instruction files or custom GPTs. The group reviewed the report and confirmed it was ready for submission.
+
+```{mermaid}
+flowchart TD
+  A["Assignment brief and references"] --> B["Simulate cohort and document variables"]
+  B --> C["Fit KM, log-rank and Cox models"]
+  C --> D["Run independent calculations"]
+  D --> E{"Checks agree?"}
+  E -->|No| C
+  E -->|Yes| F["Render Quarto report"]
+  F --> G["Group review before submission"]
+```

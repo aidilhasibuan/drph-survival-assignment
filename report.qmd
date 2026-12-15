@@ -1,0 +1,139 @@
+---
+title: "Time to First Hospital Readmission Following Heart Failure Discharge"
+subtitle: "DrPH continuous assessment · AI-assisted survival analysis · Synthetic cohort"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    theme: cosmo
+engine: knitr
+execute:
+  echo: false
+---
+
+```{r}
+source("R/analysis.R")
+library(knitr)
+```
+
+# Objectives
+
+Among adults discharged after a heart failure admission, how did time to first all-cause readmission differ between patients enrolled in a structured follow-up programme at discharge and those receiving usual follow-up? The general objective was to examine the association between enrolment and time to readmission in a synthetic cohort. The specific objectives were to estimate and compare the readmission-free survival curves and to estimate the enrolment hazard ratio adjusted for age and previous hospital admission.
+
+Follow-up began at index discharge. The event was the first all-cause hospital readmission. Follow-up was right-censored at simulated loss to follow-up or administrative closure at 24 months, whichever came first, if no readmission had occurred.
+
+# Analysis
+
+We simulated 650 adults with a fixed random seed. Age and prior admission influenced programme enrolment and the simulated readmission hazard. Loss to follow-up was generated independently, with a common 24-month administrative limit. We verified positive follow-up times within the observation window, valid codes, and no missing analysis variables. All records entered both analyses.
+
+We estimated group-specific Kaplan–Meier curves and median readmission-free time with 95% confidence intervals (CIs). Number at risk was counted immediately before each displayed time. We used a two-sided log-rank test to compare the unadjusted curves. The Cox proportional hazards model included programme enrolment, age per 10 years, and any hospital admission in the preceding 12 months. Age and previous admission were specified before model fitting because the simulation linked both to enrolment and readmission. We retained both regardless of their p-values. We fitted main effects to estimate an overall adjusted association and did not fit interaction terms.
+
+We assessed proportional hazards with term-specific and global scaled Schoenfeld residual tests and plots. We compared linear age with a three-degree-of-freedom natural spline using a likelihood-ratio test. We assessed influence on the programme coefficient with delta-beta residuals and refitted the model after removing the most influential observation for that coefficient.
+
+# Results
+
+The cohort included `r nrow(d)` observations, of which `r sum(d$programme)` were enrolled in the programme. There were `r sum(d$event)` first readmissions and `r sum(d$event == 0)` right-censored observations. The programme group had `r if (at12[2] > at12[1]) "higher" else "lower"` estimated 12-month readmission-free survival (`r fmt(100 * at12[2], 1)`% versus `r fmt(100 * at12[1], 1)`%). The log-rank statistic was χ²(1) = `r fmt(lr$chisq)` (`r if (lr_p < 0.001) "p < 0.001" else paste("p =", pval(lr_p))`).
+
+```{r}
+#| label: tbl-descriptive
+#| tbl-cap: "Characteristics and follow-up by programme enrolment"
+describe <- function(g) {
+  c(nrow(g), fmt(mean(g$age), 1), fmt(sd(g$age), 1),
+    sprintf("%d (%.1f%%)", sum(g$previous), 100 * mean(g$previous)),
+    sprintf("%d (%.1f%%)", sum(g$event), 100 * mean(g$event)),
+    sprintf("%d (%.1f%%)", sum(g$event == 0), 100 * mean(g$event == 0)))
+}
+descriptive <- sapply(split(d, d$group), describe)
+rownames(descriptive) <- c("Participants", "Age, mean (years)", "Age, SD (years)",
+                           "Previous admission", "Readmitted", "Right-censored")
+kable(descriptive)
+```
+
+```{r}
+#| label: fig-km
+#| fig-cap: "Kaplan–Meier estimates of readmission-free survival. Tick marks denote censoring. The table shows participants at risk immediately before each time."
+#| fig-width: 8
+#| fig-height: 5.7
+palette <- c("#9E481F", "#156A7B")
+layout(matrix(1:2), heights = c(4, 1.35))
+par(mar = c(3.5, 8, 1, 2))
+plot(km, col = palette, lwd = 2, mark.time = TRUE, conf.int = FALSE,
+     xlim = c(0, 24), ylim = c(0, 1), xaxt = "n",
+     xlab = "", ylab = "Readmission-free probability")
+axis(1, at = risk_times)
+mtext("Months since discharge", side = 1, line = 2.3)
+legend("topright", levels(d$group), col = palette, lwd = 2, bty = "n")
+par(mar = c(0.6, 8, 0.2, 2), xpd = NA)
+plot.new()
+plot.window(xlim = c(0, 24), ylim = c(0.3, 3))
+text(0, 2.75, "Number at risk", adj = 0, font = 2)
+for (i in seq_along(palette)) {
+  text(-0.95, 2.5 - i * 0.75, c("Usual", "Programme")[i], adj = 1, cex = 0.78)
+  text(risk_times, 2.5 - i * 0.75, risk_counts[, i], col = palette[i])
+}
+text(risk_times, 0.25, risk_times, cex = 0.8)
+```
+
+```{r}
+#| label: tbl-median
+#| tbl-cap: "Median readmission-free time with 95% confidence intervals"
+median_table <- data.frame(Group = levels(d$group),
+                           Median = fmt(med[, "median"], 1),
+                           Lower = fmt(med[, "0.95LCL"], 1),
+                           Upper = fmt(med[, "0.95UCL"], 1))
+median_table[is.na(median_table) | median_table == "NA"] <- "Not reached"
+kable(median_table, col.names = c("Group", "Median (months)", "95% CI lower", "95% CI upper"))
+```
+
+After adjustment, the programme hazard ratio was `r fmt(hr)` (95% CI `r fmt(cox_sum$conf.int[1,3])`–`r fmt(cox_sum$conf.int[1,4])`). The global Schoenfeld test gave p = `r pval(ph$table["GLOBAL","p"])`. The spline comparison gave p = `r pval(age_p)`. The spline showed little improvement over linear age. The global PH test and the programme plot supported retaining a constant programme coefficient. The prior admission plot dipped in mid-follow-up and its term-specific test gave p = `r pval(ph$table["previous", "p"])`. We retained the prespecified model and interpret the prior admission HR cautiously. The programme HR was `r fmt(exp(coef(drop_one)[1]))` after omitting the observation with the largest absolute programme delta-beta residual.
+
+```{r}
+#| label: tbl-cox
+#| tbl-cap: "Final multivariable Cox model and proportional hazards (PH) tests"
+terms <- c("Programme vs usual follow-up", "Age per 10 years", "Previous admission vs none")
+kable(data.frame(
+  Term = terms,
+  HR = fmt(cox_sum$conf.int[, "exp(coef)"]),
+  CI = paste(fmt(cox_sum$conf.int[, 3]), fmt(cox_sum$conf.int[, 4]), sep = "–"),
+  p = pval(cox_sum$coefficients[, "Pr(>|z|)"]),
+  PH = pval(ph$table[1:3, "p"])
+), row.names = FALSE, col.names = c("Covariate", "Adjusted HR", "95% CI", "p-value", "PH p-value"))
+```
+
+```{r}
+#| label: fig-ph
+#| fig-cap: "Scaled Schoenfeld residual plots for each Cox model term. Dashed lines show approximately two standard errors around the fitted trend."
+#| fig-width: 9
+#| fig-height: 3.4
+par(mfrow = c(1, 3), mar = c(4, 4, 2, 1))
+for (i in seq_along(terms)) {
+  plot(ph, var = i, main = c("Programme", "Age per 10 years", "Prior admission")[i],
+       xlab = "Months since discharge", ylab = "Estimated coefficient")
+  abline(h = coef(cox)[i], lty = 3, col = "#156A7B")
+}
+```
+
+# Interpretation
+
+The Kaplan–Meier curves show the estimated probability of remaining free of a first readmission over time under independent censoring. The median is the time at which that probability first reaches or falls below 50%. Median readmission-free time was `r fmt(med[2, "median"], 1)` months in the programme group and `r fmt(med[1, "median"], 1)` months under usual follow-up. The curves describe the unadjusted experience of the two groups. The adjusted HR of `r fmt(hr)` corresponds to approximately `r round(abs(1 - hr) * 100)`% `r if (hr < 1) "lower" else "higher"` instantaneous readmission hazard among enrolled patients still at risk, compared with usual follow-up, at the same age and prior admission status.
+
+Administrative follow-up limits what can be inferred about the tail of each curve. In a clinical cohort, loss to follow-up may be informative, and incomplete linkage could miss readmissions to other facilities. Death would preclude subsequent readmission and would require explicit handling as a competing event if estimating readmission probability. The analysis used no clinical records, so it cannot assess the effects of real-world data quality or residual confounding by factors such as heart failure severity and access to follow-up. The association arises from simulation assumptions and provides no estimate of programme effectiveness in patients.
+
+# Summary
+
+In this synthetic cohort, programme enrolment was associated with a longer readmission-free period and a lower adjusted readmission hazard. The analysis illustrates how to compare post-discharge follow-up groups while accounting for censoring and baseline covariates. A programme evaluation using patient data would require complete outcome ascertainment and measurement of key baseline differences.
+
+**Main-text word count:** 680
+
+{{< include appendices/appendix-a.qmd >}}
+
+{{< include appendices/appendix-b.qmd >}}
+
+# References
+
+- Hosmer DW Jr, Lemeshow S, May S. *Applied Survival Analysis: Regression Modeling of Time-to-Event Data.* 2nd ed. Wiley; 2008. [UCLA companion examples](https://stats.oarc.ucla.edu/other/examples/asa2/).
+- Kleinbaum DG, Klein M. *Survival Analysis: A Self-Learning Text.* 3rd ed. Springer; 2012. [Publisher preview and chapter listing](https://doi.org/10.1007/978-1-4419-6646-9).
+- Therneau TM. *A Package for Survival Analysis in R.* R package version `r packageVersion("survival")`. [Package reference](https://cran.r-project.org/package=survival).
+- R Core Team. *R: A Language and Environment for Statistical Computing.* [R Project](https://www.R-project.org/).
+- Xie Y. *knitr: A General-Purpose Package for Dynamic Report Generation in R.* Version `r packageVersion("knitr")`. [Package reference](https://cran.r-project.org/package=knitr).
+- Quarto. *Using R.* [Documentation](https://quarto.org/docs/computations/r.html).
