@@ -1,6 +1,7 @@
 ---
 title: "Time to First Hospital Readmission Following Heart Failure Discharge"
 subtitle: "DrPH continuous assessment · AI-assisted survival analysis · Synthetic cohort"
+author: "Dr. Aidil Hasibuan bin Abd Rahman"
 format:
   html:
     embed-resources: true
@@ -15,6 +16,13 @@ execute:
 source("R/analysis.R")
 library(knitr)
 ```
+
+### Group members {.unlisted .unnumbered}
+
+- Dr. Aidil Hasibuan bin Abd Rahman
+- Dr. Amalina binti Anuar
+- Dr. Yazreen Najihah binti Mohd Nor
+- Dr. Madiihah binti Mohamad Nasriff
 
 # Objectives
 
