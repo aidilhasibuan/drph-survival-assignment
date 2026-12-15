@@ -4893,18 +4893,19 @@ Figure 2: Scaled Schoenfeld residual plots for each Cox model term. Dashed line
 <section id="environment-and-context" class="level2">
 <h2 class="anchored" data-anchor-id="environment-and-context">Environment and context</h2>
 <p>The AI assistant was OpenAI ChatGPT in Work Mode, using Codex (GPT-6 family, exact model snapshot unavailable). The assistant used a Debian shell to run R 4.5.0 and Quarto 1.7.34. The required R packages were <code>survival</code> for time-to-event analysis and <code>knitr</code> and <code>rmarkdown</code> for document rendering. Code, data and appendices were placed in separate folders. The Quarto source calls the analysis script and renders the tables and plots from the data.</p>
-<p>The assignment brief provided the reporting structure, analysis requirements, marking rubric and data-handling rules. The assistant also checked available textbook material and Quarto’s R documentation. The separate 2026 course notes were unavailable. No group dataset was supplied, so the assistant selected a fictional hospital readmission scenario. All observations were generated locally from a documented seed and known model. No patient records were accessed or shared. The group should review the final files and prompt excerpts before publishing.</p>
+<p>The assignment brief provided the reporting structure, analysis requirements, marking rubric and data-handling rules. The assistant also checked available textbook material and Quarto’s R documentation. The separate 2026 course notes were unavailable. No group dataset was supplied, so the assistant selected a fictional hospital readmission scenario. All observations were generated locally from a documented seed and known model. No patient records were accessed or shared. The group reviewed the final report before publication.</p>
 </section>
 <section id="prompts-and-iteration" class="level2">
 <h2 class="anchored" data-anchor-id="prompts-and-iteration">Prompts and iteration</h2>
-<p>The following short excerpts are from the user’s two turns. The full task text from those turns appears in <a href="appendices/ai-prompts.md">the prompt record</a>.</p>
+<p>The group began by asking the assistant to read the assignment brief and suggested readings, then waited to authorise the analysis. Later prompts confirmed the dataset, requested a rubric-based review and directed revisions. Five key turns are shown below. The <a href="appendices/ai-prompts.md">prompt record</a> preserves the full wording of the selected turns.</p>
 <ol type="1">
-<li>“The instruction is as attached file. Read it and understand.”</li>
-<li>“Read also Suggested reading”</li>
-<li>“Wait for my order to execute.”</li>
+<li>“The instruction is as attached file. Read it and understand. Read also Suggested reading. Wait for my order to execute.” (Excerpt.)</li>
 <li>“execute”</li>
+<li>“use the dataset you make”</li>
+<li>“Review the final assignment against the rubric and check if everything is ready to upload to GitHub.”</li>
+<li>“Is the 91/100 self-assessment fair? Check the scores and justifications against the rubric.”</li>
 </ol>
-<p>The first turn established the assignment instructions as the source of requirements and paused execution. The later instruction authorised execution. The assistant’s subsequent iteration occurred through runtime checks and output review. The conversation contains no additional user corrections, so the prompt record preserves the short interaction as it occurred.</p>
+<p>The initial instruction set the scope. After authorisation, the assistant developed the analysis and documented independent checks. The group then confirmed the synthetic cohort. The GitHub-readiness review prompted a correction to the reproducibility statement after the group details had been added. Once publication was complete, the group requested a second review of the scores and justifications. That review raised reproducibility from 4/5 to 5/5 and clarified the reasons for the other deductions. Most prompt iteration concerned dataset choice, report review and submission. The recorded prompts give little step-by-step direction on model fitting or diagnostics.</p>
 </section>
 <section id="workflow-architecture" class="level2">
 <h2 class="anchored" data-anchor-id="workflow-architecture">Workflow architecture</h2>
@@ -5000,17 +5001,17 @@ Figure 2: Scaled Schoenfeld residual plots for each Cox model term. Dashed line
 <tr class="even">
 <td>Analysis</td>
 <td style="text-align: right;">14/15</td>
-<td>Includes KM, log-rank, an adjusted Cox model, diagnostics and an influence check.</td>
+<td>Includes Kaplan–Meier, log-rank and adjusted Cox analyses, with functional form, proportional hazards and influence checks. Possible time variation for prior admission was identified but was not explored in a separate sensitivity analysis.</td>
 </tr>
 <tr class="odd">
 <td>Results</td>
 <td style="text-align: right;">14/15</td>
-<td>Includes risk counts, median CIs, adjusted HRs and PH tests. The example has a single simulated cohort.</td>
+<td>Includes risk counts, median survival with confidence intervals, adjusted hazard ratios and proportional hazards tests. The median survival table repeats group labels in the row names and Group column.</td>
 </tr>
 <tr class="even">
 <td>Interpretation</td>
 <td style="text-align: right;">14/15</td>
-<td>Distinguishes the hazard from the probability of readmission and discusses censoring, confounding and data quality.</td>
+<td>Distinguishes the hazard from readmission probability and discusses censoring, confounding and data quality. The implications could specify which outcomes and follow-up measures a real programme evaluation should collect.</td>
 </tr>
 <tr class="odd">
 <td>Summary</td>
@@ -5030,26 +5031,26 @@ Figure 2: Scaled Schoenfeld residual plots for each Cox model term. Dashed line
 <tr class="even">
 <td>Prompts</td>
 <td style="text-align: right;">3/5</td>
-<td>Preserves the actual user instructions. There was limited user prompt iteration.</td>
+<td>Documents five actual turns and how they shaped dataset choice, review and revision. The prompts provide limited step-by-step direction on statistical modelling.</td>
 </tr>
 <tr class="odd">
 <td>Workflow architecture</td>
 <td style="text-align: right;">9/10</td>
-<td>The diagram traces simulation, modelling, verification and rendering. The group confirmed completion of its review.</td>
+<td>The diagram traces simulation, modelling, verification, rendering and group review. The appendix could explain more explicitly why each tool was chosen.</td>
 </tr>
 <tr class="even">
 <td>Evaluation</td>
 <td style="text-align: right;">13/15</td>
-<td>Recalculates multiple estimates with independent code. The group completed its review of the report.</td>
+<td>Independently verifies selected Kaplan–Meier, log-rank and Cox results and documents issues and corrections. Median survival confidence intervals were not independently recalculated.</td>
 </tr>
 <tr class="odd">
 <td>Reproducibility</td>
-<td style="text-align: right;">4/5</td>
-<td>The README lists all four group members and matric numbers. The code, data dictionary, synthetic data and rendered output were verified from a clean copy. The project is ready for publication.</td>
+<td style="text-align: right;">5/5</td>
+<td>The public GitHub repository contains the README with all names and matric numbers, source code, data dictionary, synthetic data and rendered report. Regeneration, verification and rendering passed from a clean copy.</td>
 </tr>
 <tr class="even">
 <td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>91/100</strong></td>
+<td style="text-align: right;"><strong>92/100</strong></td>
 <td><strong>Group self-assessment</strong></td>
 </tr>
 </tbody>
