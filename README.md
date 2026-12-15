@@ -1,5 +1,7 @@
 # AI-Assisted Survival Analysis of Hospital Readmission
 
+**[Open the rendered report on Posit Connect Cloud](https://01a2780e-7efc-3c1a-1744-b4f488518edf.share.connect.posit.cloud/)**
+
 DrPH group continuous assessment. The scenario and all observations are synthetic.
 
 ## Group members
