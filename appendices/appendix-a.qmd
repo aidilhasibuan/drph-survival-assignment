@@ -4,18 +4,19 @@
 
 The AI assistant was OpenAI ChatGPT in Work Mode, using Codex (GPT-6 family, exact model snapshot unavailable). The assistant used a Debian shell to run R `r R.version$major`.`r R.version$minor` and Quarto 1.7.34. The required R packages were `survival` for time-to-event analysis and `knitr` and `rmarkdown` for document rendering. Code, data and appendices were placed in separate folders. The Quarto source calls the analysis script and renders the tables and plots from the data.
 
-The assignment brief provided the reporting structure, analysis requirements, marking rubric and data-handling rules. The assistant also checked available textbook material and Quarto's R documentation. The separate 2026 course notes were unavailable. No group dataset was supplied, so the assistant selected a fictional hospital readmission scenario. All observations were generated locally from a documented seed and known model. No patient records were accessed or shared. The group should review the final files and prompt excerpts before publishing.
+The assignment brief provided the reporting structure, analysis requirements, marking rubric and data-handling rules. The assistant also checked available textbook material and Quarto's R documentation. The separate 2026 course notes were unavailable. No group dataset was supplied, so the assistant selected a fictional hospital readmission scenario. All observations were generated locally from a documented seed and known model. No patient records were accessed or shared. The group reviewed the final report before publication.
 
 ## Prompts and iteration
 
-The following short excerpts are from the user's two turns. The full task text from those turns appears in [the prompt record](appendices/ai-prompts.md).
+The group began by asking the assistant to read the assignment brief and suggested readings, then waited to authorise the analysis. Later prompts confirmed the dataset, requested a rubric-based review and directed revisions. Five key turns are shown below. The [prompt record](appendices/ai-prompts.md) preserves the full wording of the selected turns.
 
-1. “The instruction is as attached file. Read it and understand.”
-2. “Read also Suggested reading”
-3. “Wait for my order to execute.”
-4. “execute”
+1. “The instruction is as attached file. Read it and understand. Read also Suggested reading. Wait for my order to execute.” (Excerpt.)
+2. “execute”
+3. “use the dataset you make”
+4. “Review the final assignment against the rubric and check if everything is ready to upload to GitHub.”
+5. “Is the 91/100 self-assessment fair? Check the scores and justifications against the rubric.”
 
-The first turn established the assignment instructions as the source of requirements and paused execution. The later instruction authorised execution. The assistant's subsequent iteration occurred through runtime checks and output review. The conversation contains no additional user corrections, so the prompt record preserves the short interaction as it occurred.
+The initial instruction set the scope. After authorisation, the assistant developed the analysis and documented independent checks. The group then confirmed the synthetic cohort. The GitHub-readiness review prompted a correction to the reproducibility statement after the group details had been added. Once publication was complete, the group requested a second review of the scores and justifications. That review raised reproducibility from 4/5 to 5/5 and clarified the reasons for the other deductions. Most prompt iteration concerned dataset choice, report review and submission. The recorded prompts give little step-by-step direction on model fitting or diagnostics.
 
 ## Workflow architecture
 
